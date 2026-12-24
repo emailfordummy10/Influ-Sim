@@ -5,6 +5,7 @@ import type { Interaction } from '../game/catalog';
 import { daylight } from '../game/daylight';
 import { clock, dayOf, load, reducer, save, ContentType } from '../game/state';
 import { Feed, Publish, Sheet, Studio } from './Sheets';
+import { InstallButton } from './Install';
 
 type Panel = Interaction | 'feed' | 'publish' | null;
 type Busy = { label: string; dark: boolean } | null;
@@ -115,6 +116,8 @@ export function App() {
           <span className="bar"><span style={{ width: `${state.energy}%` }} /></span>
         </div>
       </div>
+
+      {!panel && !busy && <InstallButton />}
 
       {toast && <div className="toast" role="status">{toast}</div>}
       {busy && (

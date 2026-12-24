@@ -14,7 +14,7 @@ button:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
 h2, b { font-family: var(--display); }
 small { display: block; color: var(--mute); font-size: 11px; }
 
-.hud { position: absolute; top: 10px; left: 10px; right: 10px; display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 8px; }
+.hud { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: 10px; right: 10px; display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 8px; }
 .card { background: var(--card); border-radius: 16px; padding: 7px 10px; text-align: left; min-width: 0; box-shadow: 0 4px 14px #0004; }
 .card b { font-size: 21px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .time { position: relative; }
@@ -28,7 +28,7 @@ small { display: block; color: var(--mute); font-size: 11px; }
 .dest { position: absolute; width: 30px; height: 17px; margin: -9px 0 0 -15px; border: 2px solid var(--ink); border-radius: 50%; pointer-events: none; animation: pulse .8s infinite alternate; }
 @keyframes pulse { to { transform: scale(.65); opacity: .5; } }
 
-.dock { position: absolute; left: 14px; right: 14px; bottom: 18px; display: flex; gap: 10px; }
+.dock { position: absolute; left: 14px; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 10px; }
 .primary, .secondary { font-family: var(--display); font-weight: 700; font-size: 17px; border-radius: 18px; padding: 14px 18px; min-height: 54px; }
 .primary { flex: 1; width: 100%; background: var(--accent); color: var(--accent-ink); box-shadow: 0 5px 0 #b86f25; }
 .primary:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #b86f25; }
@@ -61,5 +61,8 @@ small { display: block; color: var(--mute); font-size: 11px; }
 .busy > div { background: var(--card); border-radius: 18px; padding: 14px 24px; font-family: var(--display); text-align: center; min-width: 200px; }
 .progress { display: block; height: 6px; margin-top: 8px; border-radius: 4px; background: var(--accent); transform-origin: left; animation: grow 3s linear forwards; }
 @keyframes grow { from { transform: scaleX(0); } }
+.install { position: absolute; right: 10px; top: calc(94px + env(safe-area-inset-top, 0px)); max-width: 240px; text-align: right; }
+.install button { background: var(--card); border-radius: 99px; padding: 6px 14px; min-height: 36px; font-family: var(--display); font-weight: 700; }
+.install p { background: var(--panel); border-radius: 14px; padding: 10px 12px; margin: 6px 0 0; text-align: left; }
 .error { position: absolute; top: 40%; left: 20px; right: 20px; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .sheet, .dest { animation: none; } }

@@ -21,5 +21,12 @@ const page = `<title>Influencer Simulator</title>
 mkdirSync('dist', { recursive: true });
 cpSync('public', 'dist', { recursive: true }); // uploaded images and files are served as-is
 writeFileSync('dist/artifact.html', page);
-writeFileSync('dist/index.html', `<!doctype html>\n<html lang="th">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n${page}</html>\n`);
+// Install-as-app tags only make sense on the deployed site, not in the single-file preview.
+const pwa = `<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2a2238">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('/sw.js');</script>`;
+
+writeFileSync('dist/index.html', `<!doctype html>\n<html lang="th">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n${pwa}\n${page}</html>\n`);
 console.log(`built dist/index.html (${(page.length / 1024).toFixed(0)} KB)`);
